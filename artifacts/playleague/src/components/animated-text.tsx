@@ -58,7 +58,7 @@ export function AnimatedText({
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || hasAnimated.current) return;
+    if (!el) return;
 
     const chars = el.querySelectorAll(".reveal-char");
     gsap.set(chars, { y: "100%" });
@@ -69,7 +69,6 @@ export function AnimatedText({
           trigger: el,
           start: "top 85%",
           toggleActions: "play none none none",
-          once: true,
         },
         delay,
       });
@@ -78,9 +77,6 @@ export function AnimatedText({
         duration,
         stagger,
         ease: "power4.out",
-        onComplete: () => {
-          hasAnimated.current = true;
-        },
       });
     } else {
       gsap.to(chars, {
@@ -89,14 +85,13 @@ export function AnimatedText({
         stagger,
         delay,
         ease: "power4.out",
-        onComplete: () => {
-          hasAnimated.current = true;
-        },
       });
     }
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      ScrollTrigger.getAll().forEach((t) => {
+        if (t.vars.trigger === el) t.kill();
+      });
     };
   }, [delay, stagger, duration, triggerOnScroll]);
 

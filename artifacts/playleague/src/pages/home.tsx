@@ -109,7 +109,11 @@ export default function Home() {
     }
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
+      ScrollTrigger.getAll().forEach((t) => {
+        if (t.vars.trigger === heroRef.current || t.vars.trigger === howItWorksRef.current || t.vars.trigger === statsRef.current) {
+          t.kill();
+        }
+      });
     };
   }, []);
 
@@ -284,7 +288,7 @@ export default function Home() {
         <section id="card" className="py-32 md:py-48 bg-[#1a1a1a] text-[#f2f0ec] overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-6 md:px-12">
             {/* Section Header */}
-            <div className="mb-24 md:mb-32">
+            <div className="mb-20 md:mb-28">
               <AnimatedText
                 text="The Playbook"
                 tag="h2"
@@ -303,7 +307,7 @@ export default function Home() {
             </div>
 
             {/* Steps */}
-            <div ref={howItWorksRef} className="grid md:grid-cols-3 gap-8 md:gap-12">
+            <div ref={howItWorksRef} className="grid md:grid-cols-3 gap-6 md:gap-8">
               {[
                 {
                   step: "01",
@@ -321,20 +325,20 @@ export default function Home() {
                   desc: "Ball out. Log the final score. Watch your player card evolve with every match, every win, every record.",
                 },
               ].map((item, i) => (
-                <div key={i} className="step-card relative group">
+                <div key={i} className="step-card relative group p-8 md:p-10 rounded-2xl bg-[#222] border border-[#333] hover:border-[#3a5f3a]/40 transition-all duration-500">
                   {/* Step number */}
-                  <span className="absolute -top-4 -left-2 text-[8rem] font-serif font-normal text-[#f2f0ec]/[0.03] leading-none select-none">
-                    {item.step}
-                  </span>
-                  <div className="relative pt-12">
-                    <div className="h-px w-12 bg-[#3a5f3a] mb-8" />
-                    <h3 className="text-2xl md:text-3xl font-serif font-normal text-[#f2f0ec] mb-4">
-                      {item.title}
-                    </h3>
-                    <p className="text-[#888] leading-relaxed font-sans">
-                      {item.desc}
-                    </p>
+                  <div className="flex items-center gap-3 mb-6">
+                    <span className="text-4xl font-serif font-normal text-[#3a5f3a]/30 leading-none">
+                      {item.step}
+                    </span>
+                    <div className="h-px flex-1 bg-gradient-to-r from-[#3a5f3a]/30 to-transparent" />
                   </div>
+                  <h3 className="text-xl md:text-2xl font-serif font-normal text-[#f2f0ec] mb-4 leading-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-[#999] leading-relaxed font-sans text-sm md:text-base">
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
