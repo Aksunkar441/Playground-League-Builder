@@ -8,6 +8,7 @@ import { ImageReveal } from "@/components/image-reveal";
 import { LineReveal } from "@/components/line-reveal";
 import { Marquee } from "@/components/marquee";
 import { ArrowRight, MapPin, Users, BarChart3, Play, ChevronDown } from "lucide-react";
+import { DemoSection } from "@/components/demo-section";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -189,6 +190,9 @@ export default function Home() {
             <ChevronDown className="w-4 h-4" />
           </div>
         </section>
+
+        {/* ============ DEMO SECTION ============ */}
+        <DemoSection />
 
         {/* ============ MARQUEE DIVIDER ============ */}
         <div className="py-16 border-y border-[#d4d0c8]">

@@ -14,6 +14,7 @@ export function Navbar() {
 
   const navLinks = [
     { label: "Concept", href: "#concept" },
+    { label: "Demo", href: "#demo" },
     { label: "Card", href: "#card" },
     { label: "Sports", href: "#sports" },
     { label: "Community", href: "#community" },
