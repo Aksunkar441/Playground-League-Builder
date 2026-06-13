@@ -166,20 +166,22 @@ export function DemoSection() {
           </div>
 
           {/* Right: Mockup Area */}
-          <div className="relative min-h-[420px] md:min-h-[500px] flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentStep}
-                initial={{ opacity: 0, y: 30, scale: 0.95, rotateY: -10 }}
-                animate={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
-                exit={{ opacity: 0, y: -30, scale: 0.95, rotateY: 10 }}
-                transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-                className="absolute inset-0 flex items-center justify-center"
-                style={{ perspective: 1000 }}
-              >
-                <CurrentMockup />
-              </motion.div>
-            </AnimatePresence>
+          <div className="relative min-h-[420px] md:min-h-[500px] flex items-center justify-center px-4">
+            <div className="relative w-full min-h-[420px] md:min-h-[500px] flex items-center justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentStep}
+                  initial={{ opacity: 0, y: 30, scale: 0.95, rotateY: -10 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
+                  exit={{ opacity: 0, y: -30, scale: 0.95, rotateY: 10 }}
+                  transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
+                  className="w-full flex items-center justify-center"
+                  style={{ perspective: 1000 }}
+                >
+                  <CurrentMockup />
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

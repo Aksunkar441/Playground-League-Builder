@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -26,7 +26,7 @@ export function AnimatedText({
   splitBy = "word",
 }: AnimatedTextProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const hasAnimated = useRef(false);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   const split = () => {
     if (splitBy === "word") {
@@ -56,42 +56,43 @@ export function AnimatedText({
     ));
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const chars = el.querySelectorAll(".reveal-char");
-    gsap.set(chars, { y: "100%" });
+    const ctx = gsap.context(() => {
+      const chars = el.querySelectorAll(".reveal-char");
+      // Reset first so text is visible if animation already played
+      gsap.set(chars, { y: "0%" });
 
-    if (triggerOnScroll) {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: el,
-          start: "top 85%",
-          toggleActions: "play none none none",
-        },
-        delay,
-      });
-      tl.to(chars, {
-        y: "0%",
-        duration,
-        stagger,
-        ease: "power4.out",
-      });
-    } else {
-      gsap.to(chars, {
-        y: "0%",
-        duration,
-        stagger,
-        delay,
-        ease: "power4.out",
-      });
-    }
+      if (triggerOnScroll) {
+        tlRef.current = gsap.timeline({
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+          },
+          delay,
+        });
+        tlRef.current.from(chars, {
+          y: "100%",
+          duration,
+          stagger,
+          ease: "power4.out",
+        });
+      } else {
+        gsap.from(chars, {
+          y: "100%",
+          duration,
+          stagger,
+          delay,
+          ease: "power4.out",
+        });
+      }
+    }, el);
 
     return () => {
-      ScrollTrigger.getAll().forEach((t) => {
-        if (t.vars.trigger === el) t.kill();
-      });
+      ctx.revert();
     };
   }, [delay, stagger, duration, triggerOnScroll]);
 
